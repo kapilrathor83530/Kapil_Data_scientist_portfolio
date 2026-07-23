@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kapil | 3D Portfolio</title>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
+    </script>
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0b0e1a;
+            color: #e0e6f0;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ===== THREE.JS CANVAS ===== */
+        #three-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #141b2d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #6c63ff, #f472b6);
+            border-radius: 10px;
+        }
+
+        /* ===== MAIN WRAPPER ===== */
+        .main-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 30px 60px;
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 30px;
+            background: rgba(11, 14, 26, 0.7);
+            backdrop-filter: blur(14px);
+            border-radius: 60px;
+            border: 1px solid rgba(108, 99, 255, 0.2);
+            margin-bottom: 50px;
+            position: sticky;
+            top: 20px;
+            z-index: 50;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6c63ff, #f472b6, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            animation: shimmer 3s ease-in-out infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes shimmer {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .logo span {
+            font-weight: 300;
+            -webkit-text-fill-color: #a0aec0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #6c63ff, #f472b6);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding: 30px 0 60px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1 1 400px;
+        }
+
+        .hero-text .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.25), rgba(244, 114, 182, 0.2));
+            color: #a78bfa;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(108, 99, 255, 0.3);
+            margin-bottom: 16px;
+            animation: pulseBadge 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseBadge {
+            0%,
+            100% {
+                box-shadow: 0 0 10px rgba(108, 99, 255, 0.1);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(108, 99, 255, 0.3);
+            }
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .hero-text h1 .highlight {
+            background: linear-gradient(135deg, #6c63ff, #f472b6, #818cf8, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300% 300%;
+            animation: gradientShift 4s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .hero-text .subhead {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            color: #94a3b8;
+            max-width: 520px;
+            font-size: 1rem;
+            margin-bottom: 28px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 34px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6c63ff, #8b5cf6, #f472b6);
+            color: #fff;
+            box-shadow: 0 4px 25px rgba(108, 99, 255, 0.4);
+            background-size: 200% 200%;
+            animation: btnShimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes btnShimmer {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 12px 40px rgba(108, 99, 255, 0.55);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #cbd5e1;
+            border: 1.5px solid rgba(108, 99, 255, 0.4);
+        }
+        .btn-outline:hover {
+            background: rgba(108, 99, 255, 0.12);
+            border-color: #6c63ff;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(108, 99, 255, 0.15);
+        }
+
+        /* ===== 3D IMAGE CARD ===== */
+        .hero-image {
+            flex: 0 0 280px;
+            height: 280px;
+            perspective: 1200px;
+            position: relative;
+        }
+
+        .image-3d-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+            cursor: pointer;
+        }
+
+        .image-3d-wrapper .glow-ring {
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(108, 99, 255, 0.35), rgba(244, 114, 182, 0.15), transparent 70%);
+            filter: blur(18px);
+            z-index: 0;
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scale(1.15) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        .image-3d-wrapper .img-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid transparent;
+            background: linear-gradient(135deg, #6c63ff, #f472b6) padding-box, linear-gradient(135deg, #6c63ff, #f472b6, #a78bfa) border-box;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), inset 0 0 80px rgba(108, 99, 255, 0.08);
+            transform: translateZ(20px);
+            background-color: #1a2140;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-3d-wrapper .img-container .avatar-fallback {
+            font-size: 6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6c63ff, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            letter-spacing: 2px;
+            user-select: none;
+            background-color: #0f1629;
+        }
+
+        .float-particles {
+            position: absolute;
+            inset: -40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .float-particles span {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: floatParticle 6s ease-in-out infinite;
+        }
+        .float-particles span:nth-child(1) {
+            top: 10%;
+            left: -8%;
+            animation-delay: 0s;
+            background: #6c63ff;
+        }
+        .float-particles span:nth-child(2) {
+            top: 80%;
+            right: -6%;
+            animation-delay: 1.2s;
+            width: 8px;
+            height: 8px;
+            background: #f472b6;
+        }
+        .float-particles span:nth-child(3) {
+            top: 40%;
+            left: -12%;
+            animation-delay: 2.5s;
+            width: 4px;
+            height: 4px;
+            background: #a78bfa;
+        }
+        .float-particles span:nth-child(4) {
+            bottom: 20%;
+            right: -10%;
+            animation-delay: 3.8s;
+            width: 10px;
+            height: 10px;
+            background: #818cf8;
+            opacity: 0.25;
+        }
+        .float-particles span:nth-child(5) {
+            top: 50%;
+            left: -4%;
+            animation-delay: 1.8s;
+            width: 5px;
+            height: 5px;
+            background: #f472b6;
+            opacity: 0.35;
+        }
+
+        @keyframes floatParticle {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(16px, -22px) scale(1.8);
+            }
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 70%;
+            height: 4px;
+            background: linear-gradient(90deg, #6c63ff, #f472b6, #a78bfa);
+            border-radius: 4px;
+            animation: titleLine 3s ease-in-out infinite;
+            background-size: 200% 100%;
+        }
+
+        @keyframes titleLine {
+            0%,
+            100% {
+                background-position: 0% 0%;
+            }
+            50% {
+                background-position: 100% 0%;
+            }
+        }
+
+        .section-title .accent {
+            background: linear-gradient(135deg, #6c63ff, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        section {
+            margin-bottom: 70px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== 3D CARDS GRID ===== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            margin-top: 10px;
+        }
+
+        .card-3d {
+            background: rgba(20, 27, 45, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 26px 24px;
+            border: 1px solid rgba(108, 99, 255, 0.1);
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+            transform-style: preserve-3d;
+            perspective: 800px;
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-3d::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.3), rgba(244, 114, 182, 0.15), rgba(108, 99, 255, 0.05));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .card-3d:hover {
+            transform: translateY(-8px) scale(1.02) rotateX(2deg) rotateY(2deg);
+            box-shadow: 0 20px 60px rgba(108, 99, 255, 0.2);
+            border-color: rgba(108, 99, 255, 0.3);
+        }
+
+        .card-3d .card-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.15), rgba(244, 114, 182, 0.1));
+            padding: 10px;
+            border-radius: 16px;
+            line-height: 1;
+        }
+
+        .card-3d h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #f1f5f9;
+        }
+
+        .card-3d .card-sub {
+            font-size: 0.85rem;
+            background: linear-gradient(135deg, #818cf8, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .card-3d p {
+            color: #94a3b8;
+            font-size: 0.93rem;
+        }
+
+        .card-3d .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .card-3d .tags span {
+            background: rgba(108, 99, 255, 0.1);
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #a78bfa;
+            border: 1px solid rgba(108, 99, 255, 0.08);
+            transition: 0.3s;
+        }
+
+        .card-3d .tags span:hover {
+            background: rgba(108, 99, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* ===== SKILLS ===== */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 18px;
+            background: rgba(20, 27, 45, 0.4);
+            border-radius: 24px;
+            padding: 28px 32px;
+            border: 1px solid rgba(108, 99, 255, 0.06);
+            backdrop-filter: blur(4px);
+        }
+
+        .skill-tag {
+            background: rgba(108, 99, 255, 0.08);
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #cbd5e1;
+            border: 1px solid rgba(108, 99, 255, 0.06);
+            transition: 0.3s;
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            background: rgba(108, 99, 255, 0.18);
+            transform: scale(1.05) translateY(-2px);
+            color: #fff;
+            border-color: rgba(108, 99, 255, 0.3);
+            box-shadow: 0 4px 20px rgba(108, 99, 255, 0.15);
+        }
+
+        .skill-tag.highlight {
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.2), rgba(244, 114, 182, 0.15));
+            border-color: rgba(108, 99, 255, 0.2);
+            color: #a78bfa;
+        }
+
+        /* ===== CERTIFICATIONS ===== */
+        .cert-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .cert-item {
+            background: rgba(20, 27, 45, 0.5);
+            padding: 16px 20px;
+            border-radius: 16px;
+            border-left: 3px solid transparent;
+            border-image: linear-gradient(180deg, #6c63ff, #f472b6) 1;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            backdrop-filter: blur(4px);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cert-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.05), rgba(244, 114, 182, 0.02));
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .cert-item:hover::before {
+            opacity: 1;
+        }
+
+        .cert-item:hover {
+            transform: translateX(8px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(108, 99, 255, 0.1);
+        }
+
+        .cert-item strong {
+            color: #f1f5f9;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cert-item {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 30px 0 10px;
+            border-top: 1px solid rgba(108, 99, 255, 0.06);
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+        footer .heart {
+            display: inline-block;
+            animation: heartBeat 1.5s ease-in-out infinite;
+            color: #f472b6;
+        }
+
+        @keyframes heartBeat {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.3);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .main-wrapper {
+                padding: 12px 16px 40px;
+            }
+            nav {
+                flex-direction: column;
+                gap: 12px;
+                padding: 14px 20px;
+                border-radius: 30px;
+                top: 10px;
+            }
+            .nav-links {
+                gap: 16px;
+                font-size: 0.8rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 10px 0 30px;
+            }
+            .hero-text h1 {
+                font-size: 2.4rem;
+            }
+            .hero-text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-btns {
+                justify-content: center;
+            }
+            .hero-image {
+                flex: 0 0 200px;
+                height: 200px;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .cert-list {
+                grid-template-columns: 1fr;
+            }
+            .skills-grid {
+                padding: 18px 16px;
+                gap: 8px 12px;
+            }
+            .skill-tag {
+                font-size: 0.75rem;
+                padding: 4px 14px;
+            }
+            .image-3d-wrapper .img-container .avatar-fallback {
+                font-size: 4rem;
+            }
+            .float-particles {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 1.9rem;
+            }
+            .hero-image {
+                flex: 0 0 160px;
+                height: 160px;
+            }
+            .btn {
+                padding: 10px 24px;
+                font-size: 0.85rem;
+            }
+            nav .logo {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== THREE.JS 3D BACKGROUND ===== -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- ===== MAIN WRAPPER ===== -->
+    <div class="main-wrapper">
+
+        <!-- ===== NAV ===== -->
+        <nav>
+            <div class="logo">Kapil<span>.</span></div>
+            <ul class="nav-links">
+                <li><a href="#summary">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+            </ul>
+        </nav>
+
+        <!-- ===== HERO ===== -->
+        <section class="hero" id="summary">
+            <div class="hero-text">
+                <div class="badge">🚀 B.Tech Computer Engineering</div>
+                <h1>
+                    Kapil<br />
+                    <span class="highlight">Data Scientist &amp; ML Engineer</span>
+                </h1>
+                <div class="subhead">Python · PyTorch · Scikit-learn · Cloud</div>
+                <p>
+                    B.Tech Computer Engineering student focused on Data Science, Machine Learning,
+                    and Deep Learning, with internship experience in model development and data
+                    analytics using Python, PyTorch, and Scikit-learn.
+                </p>
+                <div class="hero-btns">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="#experience" class="btn btn-outline">Experience</a>
+                </div>
+            </div>
+
+            <!-- 3D Image Card -->
+            <div class="hero-image" id="heroImage">
+                <div class="image-3d-wrapper" id="image3dWrapper">
+                    <div class="glow-ring"></div>
+                    <div class="float-particles">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="img-container" id="imgContainer">
+                        <div class="avatar-fallback">K</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== EDUCATION ===== -->
+        <section id="education">
+            <h2 class="section-title">🎓 <span class="accent">Education</span></h2>
+            <div class="card-3d" style="max-width:600px;">
+                <div class="card-icon">📘</div>
+                <h3>Shri Vishwakarma Skill University, Palwal</h3>
+                <div class="card-sub">B.Tech Computer Engineering · Sept 2023 – Sept 2027</div>
+                <p>
+                    <strong>Relevant Coursework:</strong> Machine Learning, Statistical Analysis,
+                    Python Programming, Database Management Systems, Cloud Computing
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== EXPERIENCE ===== -->
+        <section id="experience">
+            <h2 class="section-title">💼 <span class="accent">Experience</span></h2>
+            <div class="card-grid">
+
+                <div class="card-3d" data-tilt>
+                    <div class="card-icon">☁️</div>
+                    <h3>Cloud Engineer Intern</h3>
+                    <div class="card-sub">Wipro · Gurugram · June 2026 – Present</div>
+                    <p>Supporting cloud infrastructure, deployment, monitoring, and management of cloud environments in a cloud-based solutions context.</p>
+                </div>
+
+                <div class="card-3d" data-tilt>
+                    <div class="card-icon">🧠</div>
+                    <h3>Data Scientist Intern</h3>
+                    <div class="card-sub">YBI Foundation · Remote · Aug 2025 – Sept 2025</div>
+                    <p>Designed and evaluated supervised ML models with Scikit-learn and SciPy, built data analytics pipelines with NumPy/Pandas, and created visualizations for stakeholders.</p>
+                    <div class="tags">
+                        <span>Scikit-learn</span><span>Pandas</span><span>Matplotlib</span><span>Plotly</span>
+                    </div>
+                </div>
+
+                <div class="card-3d" data-tilt>
+                    <div class="card-icon">⚙️</div>
+                    <h3>Data Scientist Intern</h3>
+                    <div class="card-sub">VilearnX Advanced Technologies · Remote · Aug 2024 – Sept 2024</div>
+                    <p>Applied Python to build data science solutions, collaborated on prototypes translating academic knowledge into practical applications.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== PROJECTS ===== -->
+        <section id="projects">
+            <h2 class="section-title">🚀 <span class="accent">Projects</span></h2>
+            <div class="card-grid">
+
+                <div class="card-3d" data-tilt>
+                    <div class="card-icon">📊</div>
+                    <h3>GDP Prediction System</h3>
+                    <div class="card-sub">Python · Scikit-learn · Pandas · Matplotlib · 2025</div>
+                    <p>ML-based GDP prediction using historical economic indicators. Performed preprocessing, feature engineering, and regression modeling with RMSE, MAE, and R² evaluation.</p>
+                    <div class="tags">
+                        <span>Regression</span><span>EDA</span><span>Scikit-learn</span>
+                    </div>
+                </div>
+
+                <div class="card-3d" data-tilt>
+                    <div class="card-icon">🌿</div>
+                    <h3>Plant Disease Detection</h3>
+                    <div class="card-sub">PyTorch · Flask · OpenCV · 2025</div>
+                    <p>Deep learning system identifying plant diseases from leaf images. Fine-tuned ResNet-based CNN with PyTorch, built Flask web app for real-time detection and treatment recommendations.</p>
+                    <div class="tags">
+                        <span>CNN</span><span>PyTorch</span><span>Flask</span><span>OpenCV</span>
+                    </div>
+                </div>
+
+                <div class="card-3d" data-tilt>
+                    <div class="card-icon">🏠</div>
+                    <h3>Smart PG Finder</h3>
+                    <div class="card-sub">Flask · SQL · Socket.IO · 2025</div>
+                    <p>Full-stack accommodation platform with role-based auth (Students, PG Owners, Admin). Advanced search, real-time chat via Socket.IO, booking, reviews, and analytics dashboard.</p>
+                    <div class="tags">
+                        <span>Flask</span><span>SQL</span><span>Socket.IO</span><span>REST</span>
+                    </div>
+                </div>
+
+                <!-- ===== NEW PROJECT 1: Sensor Fault Prediction ===== -->
+                <div class="card-3d" data-tilt style="border-color: rgba(108, 99, 255, 0.25);">
+                    <div class="card-icon">🔬</div>
+                    <h3>AI-Based Sensor Fault Prediction</h3>
+                    <div class="card-sub">Python · Flask · Scikit-learn · Pandas · Joblib</div>
+                    <p>ML web app that predicts sensor quality (Good/Bad) from uploaded CSV data. Implements preprocessing, model training, and Flask interface for real-time predictions with automated report generation.</p>
+                    <div class="tags">
+                        <span>Flask</span><span>Scikit-learn</span><span>Pandas</span><span>Joblib</span>
+                    </div>
+                </div>
+
+                <!-- ===== NEW PROJECT 2: Jarvis AI Desktop Assistant ===== -->
+                <div class="card-3d" data-tilt style="border-color: rgba(244, 114, 182, 0.25);">
+                    <div class="card-icon">🤖</div>
+                    <h3>Jarvis AI Desktop Assistant</h3>
+                    <div class="card-sub">PySide6 · OpenAI GPT · Whisper · YOLOv11 · SQLite</div>
+                    <p>Voice-controlled AI desktop assistant with 50+ voice commands for Windows automation. Integrates OpenAI GPT, Groq AI, SQLite, and ChromaDB for intelligent conversations with persistent memory. Features system automation, OCR, face recognition, gesture control, and object detection.</p>
+                    <div class="tags">
+                        <span>PySide6</span><span>OpenAI GPT</span><span>Whisper</span><span>YOLOv11</span>
+                        <span>SQLite</span><span>ChromaDB</span><span>MediaPipe</span><span>OpenCV</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== SKILLS ===== -->
+        <section id="skills">
+            <h2 class="section-title">🛠️ <span class="accent">Technical Skills</span></h2>
+            <div class="skills-grid">
+                <span class="skill-tag highlight">Python</span>
+                <span class="skill-tag highlight">SQL</span>
+                <span class="skill-tag highlight">PyTorch</span>
+                <span class="skill-tag highlight">Scikit-learn</span>
+                <span class="skill-tag">SciPy</span>
+                <span class="skill-tag">NumPy</span>
+                <span class="skill-tag">Pandas</span>
+                <span class="skill-tag">CNN</span>
+                <span class="skill-tag">OpenCV</span>
+                <span class="skill-tag">Matplotlib</span>
+                <span class="skill-tag">Seaborn</span>
+                <span class="skill-tag">Plotly</span>
+                <span class="skill-tag">Power BI</span>
+                <span class="skill-tag">Flask</span>
+                <span class="skill-tag">SQLAlchemy</span>
+                <span class="skill-tag">Socket.IO</span>
+                <span class="skill-tag">REST APIs</span>
+                <span class="skill-tag">VS Code</span>
+                <span class="skill-tag">Git</span>
+                <span class="skill-tag">Jupyter</span>
+                <span class="skill-tag">Google Colab</span>
+                <span class="skill-tag highlight">Statistical Analysis</span>
+                <span class="skill-tag highlight">Deep Learning</span>
+                <span class="skill-tag highlight">Cloud Computing</span>
+                <span class="skill-tag">Feature Engineering</span>
+                <span class="skill-tag">Model Evaluation</span>
+                <span class="skill-tag">OpenAI GPT</span>
+                <span class="skill-tag">Whisper</span>
+                <span class="skill-tag">YOLOv11</span>
+                <span class="skill-tag">MediaPipe</span>
+                <span class="skill-tag">ChromaDB</span>
+                <span class="skill-tag">PySide6</span>
+                <span class="skill-tag">Joblib</span>
+            </div>
+        </section>
+
+        <!-- ===== CERTIFICATIONS ===== -->
+        <section id="certifications">
+            <h2 class="section-title">📜 <span class="accent">Certifications</span></h2>
+            <div class="cert-list">
+                <div class="cert-item"><strong>Oracle</strong> Data Scientist Certification</div>
+                <div class="cert-item"><strong>Microsoft / Databricks</strong> Perform Data Science with Azure Databricks</div>
+                <div class="cert-item"><strong>Deloitte Australia</strong> Data Analytics Job Simulation</div>
+                <div class="cert-item"><strong>Tata Group</strong> Data Visualisation: Empowering Business with Effective Insights</div>
+                <div class="cert-item"><strong>Skill India</strong> National Skill Development Certification</div>
+            </div>
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer>
+            <p>© 2026 Kapil &mdash; crafted with <span class="heart">❤</span> · 3D &amp; dynamic</p>
+        </footer>
+
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        (function() {
+
+            // =========================================================
+            // 1. THREE.JS 3D PARTICLE BACKGROUND (Colorful)
+            // =========================================================
+            const canvas = document.getElementById('three-canvas');
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x0b0e1a);
+
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 40;
+
+            const renderer = new THREE.WebGLRenderer({
+                canvas: canvas,
+                alpha: false,
+                antialias: true
+            });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // ---- Colorful Particles ----
+            const particlesGeometry = new THREE.BufferGeometry();
+            const count = 2000;
+            const positions = new Float32Array(count * 3);
+            const colors = new Float32Array(count * 3);
+
+            const palette = [
+                new THREE.Color(0x6c63ff),
+                new THREE.Color(0xf472b6),
+                new THREE.Color(0x818cf8),
+                new THREE.Color(0xa78bfa),
+                new THREE.Color(0x34d399),
+                new THREE.Color(0xfbbf24),
+            ];
+
+            for (let i = 0; i < count; i++) {
+                positions[i * 3] = (Math.random() - 0.5) * 100;
+                positions[i * 3 + 1] = (Math.random() - 0.5) * 70;
+                positions[i * 3 + 2] = (Math.random() - 0.5) * 80;
+
+                const c = palette[Math.floor(Math.random() * palette.length)];
+                colors[i * 3] = c.r;
+                colors[i * 3 + 1] = c.g;
+                colors[i * 3 + 2] = c.b;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const particleTexture = (() => {
+                const c = document.createElement('canvas');
+                c.width = 32;
+                c.height = 32;
+                const ctx = c.getContext('2d');
+                const grad = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+                grad.addColorStop(0, 'rgba(255,255,255,1)');
+                grad.addColorStop(0.3, 'rgba(200,200,255,0.8)');
+                grad.addColorStop(1, 'rgba(255,255,255,0)');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, 32, 32);
+                return new THREE.CanvasTexture(c);
+            })();
+
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.3,
+                map: particleTexture,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.8,
+            });
+
+            const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particles);
+
+            // ---- Floating larger colorful particles ----
+            const bigCount = 120;
+            const bigGeo = new THREE.BufferGeometry();
+            const bigPos = new Float32Array(bigCount * 3);
+            const bigCol = new Float32Array(bigCount * 3);
+            for (let i = 0; i < bigCount; i++) {
+                bigPos[i * 3] = (Math.random() - 0.5) * 130;
+                bigPos[i * 3 + 1] = (Math.random() - 0.5) * 90;
+                bigPos[i * 3 + 2] = (Math.random() - 0.5) * 100;
+                const c = palette[Math.floor(Math.random() * palette.length)];
+                bigCol[i * 3] = c.r * 0.6;
+                bigCol[i * 3 + 1] = c.g * 0.6;
+                bigCol[i * 3 + 2] = c.b * 0.6;
+            }
+            bigGeo.setAttribute('position', new THREE.BufferAttribute(bigPos, 3));
+            bigGeo.setAttribute('color', new THREE.BufferAttribute(bigCol, 3));
+
+            const bigMat = new THREE.PointsMaterial({
+                size: 0.7,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.2,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+            });
+            const bigParticles = new THREE.Points(bigGeo, bigMat);
+            scene.add(bigParticles);
+
+            // ---- Mouse tracking ----
+            let mouseX = 0,
+                mouseY = 0;
+            document.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+                mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+            });
+
+            // ---- Resize ----
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            // ---- Animate ----
+            function animate() {
+                requestAnimationFrame(animate);
+
+                particles.rotation.x += 0.00012;
+                particles.rotation.y += 0.00025;
+                bigParticles.rotation.x += 0.00006;
+                bigParticles.rotation.y += 0.00012;
+
+                particles.rotation.x += (mouseY * 0.002 - particles.rotation.x) * 0.02;
+                particles.rotation.y += (mouseX * 0.002 - particles.rotation.y) * 0.02;
+
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            // =========================================================
+            // 2. 3D IMAGE CARD — Mouse tracking
+            // =========================================================
+            const wrapper = document.getElementById('image3dWrapper');
+            const heroImg = document.getElementById('heroImage');
+
+            if (wrapper && heroImg) {
+                heroImg.addEventListener('mousemove', (e) => {
+                    const rect = heroImg.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    const rotX = -y * 18;
+                    const rotY = x * 18;
+                    wrapper.style.transform =
+                        `rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(10px)`;
+                });
+
+                heroImg.addEventListener('mouseleave', () => {
+                    wrapper.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0px)';
+                    wrapper.style.transition = 'transform 0.6s cubic-bezier(0.23, 1, 0.32, 1)';
+                    setTimeout(() => { wrapper.style.transition = ''; }, 700);
+                });
+            }
+
+            // =========================================================
+            // 3. 3D CARDS — tilt effect
+            // =========================================================
+            document.querySelectorAll('.card-3d[data-tilt]').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    const rotX = -y * 6;
+                    const rotY = x * 6;
+                    card.style.transform =
+                        `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px) scale(1.02)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+
+            // =========================================================
+            // 4. SCROLL REVEAL
+            // =========================================================
+            const sections = document.querySelectorAll('section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            sections.forEach(section => observer.observe(section));
+
+            // Cards stagger reveal
+            document.querySelectorAll('.card-3d').forEach((card, i) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                const cardObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            setTimeout(() => {
+                                entry.target.style.opacity = '1';
+                                entry.target.style.transform = 'translateY(0)';
+                                entry.target.style.transition =
+                                    'opacity 0.6s ease, transform 0.6s ease';
+                            }, i * 60);
+                            cardObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+                cardObserver.observe(card);
+            });
+
+            // =========================================================
+            // 5. SMOOTH NAV SCROLL
+            // =========================================================
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href').substring(1);
+                    const target = document.getElementById(targetId);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+
+            // =========================================================
+            // 6. DYNAMIC YEAR
+            // =========================================================
+            const footerYear = document.querySelector('footer p');
+            if (footerYear) {
+                const year = new Date().getFullYear();
+                footerYear.innerHTML = footerYear.innerHTML.replace('2026', year);
+            }
+
+            console.log('🚀 3D Colorful Portfolio — Kapil');
+        })();
+    </script>
+
+</body>
+</html>
