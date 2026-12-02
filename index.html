@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kapil | 3D Portfolio</title>
+    <title>Kapil | Data Scientist</title>
 
     <!-- Three.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
-    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
     <style>
         /* ===== RESET & BASE ===== */
@@ -24,6 +23,10 @@
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: #0b0e1a;
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(108, 99, 255, 0.18), transparent 42%),
+                radial-gradient(circle at 82% 88%, rgba(244, 114, 182, 0.12), transparent 42%),
+                radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.06), transparent 60%);
             color: #e0e6f0;
             overflow-x: hidden;
             line-height: 1.6;
@@ -72,8 +75,8 @@
             justify-content: space-between;
             align-items: center;
             padding: 18px 30px;
-            background: rgba(11, 14, 26, 0.7);
-            backdrop-filter: blur(14px);
+            background: rgba(11, 14, 26, 0.72);
+            backdrop-filter: blur(16px);
             border-radius: 60px;
             border: 1px solid rgba(108, 99, 255, 0.2);
             margin-bottom: 50px;
@@ -95,18 +98,13 @@
         }
 
         @keyframes shimmer {
-            0%,
-            100% {
-                background-position: 0% 50%;
-            }
-            50% {
-                background-position: 100% 50%;
-            }
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
         }
 
         .logo span {
             font-weight: 300;
-            -webkit-text-fill-color: #a0aec0;
+            -webkit-text-fill-color: #94a3b8;
         }
 
         .nav-links {
@@ -157,7 +155,7 @@
 
         .hero-text .badge {
             display: inline-block;
-            background: linear-gradient(135deg, rgba(108, 99, 255, 0.25), rgba(244, 114, 182, 0.2));
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.25), rgba(244, 114, 182, 0.18));
             color: #a78bfa;
             padding: 6px 18px;
             border-radius: 40px;
@@ -170,13 +168,8 @@
         }
 
         @keyframes pulseBadge {
-            0%,
-            100% {
-                box-shadow: 0 0 10px rgba(108, 99, 255, 0.1);
-            }
-            50% {
-                box-shadow: 0 0 25px rgba(108, 99, 255, 0.3);
-            }
+            0%, 100% { box-shadow: 0 0 10px rgba(108, 99, 255, 0.1); }
+            50% { box-shadow: 0 0 25px rgba(108, 99, 255, 0.3); }
         }
 
         .hero-text h1 {
@@ -184,6 +177,7 @@
             font-weight: 800;
             line-height: 1.2;
             margin-bottom: 10px;
+            color: #f1f5f9;
         }
 
         .hero-text h1 .highlight {
@@ -195,32 +189,29 @@
         }
 
         @keyframes gradientShift {
-            0%,
-            100% {
-                background-position: 0% 50%;
-            }
-            50% {
-                background-position: 100% 50%;
-            }
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
         }
 
         .hero-text .subhead {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             color: #94a3b8;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
+            font-weight: 500;
         }
 
         .hero-text p {
             color: #94a3b8;
-            max-width: 520px;
+            max-width: 540px;
             font-size: 1rem;
-            margin-bottom: 28px;
+            margin-bottom: 24px;
         }
 
         .hero-btns {
             display: flex;
             gap: 16px;
             flex-wrap: wrap;
+            margin-bottom: 18px;
         }
 
         .btn {
@@ -247,13 +238,8 @@
         }
 
         @keyframes btnShimmer {
-            0%,
-            100% {
-                background-position: 0% 50%;
-            }
-            50% {
-                background-position: 100% 50%;
-            }
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
         }
 
         .btn-primary:hover {
@@ -271,6 +257,34 @@
             border-color: #6c63ff;
             transform: translateY(-4px);
             box-shadow: 0 8px 30px rgba(108, 99, 255, 0.15);
+        }
+
+        /* Contact quick links */
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.82rem;
+        }
+
+        .contact-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 30px;
+            background: rgba(20, 27, 45, 0.7);
+            border: 1px solid rgba(108, 99, 255, 0.16);
+            color: #cbd5e1;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .contact-links a:hover {
+            background: rgba(108, 99, 255, 0.14);
+            color: #fff;
+            border-color: rgba(108, 99, 255, 0.4);
+            transform: translateY(-2px);
         }
 
         /* ===== 3D IMAGE CARD ===== */
@@ -301,15 +315,8 @@
         }
 
         @keyframes pulseGlow {
-            0%,
-            100% {
-                transform: scale(1) rotate(0deg);
-                opacity: 0.7;
-            }
-            50% {
-                transform: scale(1.15) rotate(180deg);
-                opacity: 1;
-            }
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.7; }
+            50% { transform: scale(1.15) rotate(180deg); opacity: 1; }
         }
 
         .image-3d-wrapper .img-container {
@@ -360,54 +367,24 @@
             animation: floatParticle 6s ease-in-out infinite;
         }
         .float-particles span:nth-child(1) {
-            top: 10%;
-            left: -8%;
-            animation-delay: 0s;
-            background: #6c63ff;
+            top: 10%; left: -8%; animation-delay: 0s; background: #6c63ff;
         }
         .float-particles span:nth-child(2) {
-            top: 80%;
-            right: -6%;
-            animation-delay: 1.2s;
-            width: 8px;
-            height: 8px;
-            background: #f472b6;
+            top: 80%; right: -6%; animation-delay: 1.2s; width: 8px; height: 8px; background: #f472b6;
         }
         .float-particles span:nth-child(3) {
-            top: 40%;
-            left: -12%;
-            animation-delay: 2.5s;
-            width: 4px;
-            height: 4px;
-            background: #a78bfa;
+            top: 40%; left: -12%; animation-delay: 2.5s; width: 4px; height: 4px; background: #a78bfa;
         }
         .float-particles span:nth-child(4) {
-            bottom: 20%;
-            right: -10%;
-            animation-delay: 3.8s;
-            width: 10px;
-            height: 10px;
-            background: #818cf8;
-            opacity: 0.25;
+            bottom: 20%; right: -10%; animation-delay: 3.8s; width: 10px; height: 10px; background: #818cf8; opacity: 0.25;
         }
         .float-particles span:nth-child(5) {
-            top: 50%;
-            left: -4%;
-            animation-delay: 1.8s;
-            width: 5px;
-            height: 5px;
-            background: #f472b6;
-            opacity: 0.35;
+            top: 50%; left: -4%; animation-delay: 1.8s; width: 5px; height: 5px; background: #f472b6; opacity: 0.35;
         }
 
         @keyframes floatParticle {
-            0%,
-            100% {
-                transform: translate(0, 0) scale(1);
-            }
-            50% {
-                transform: translate(16px, -22px) scale(1.8);
-            }
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(16px, -22px) scale(1.8); }
         }
 
         /* ===== SECTION TITLES ===== */
@@ -417,6 +394,7 @@
             margin-bottom: 30px;
             position: relative;
             display: inline-block;
+            color: #f1f5f9;
         }
         .section-title::after {
             content: '';
@@ -432,13 +410,8 @@
         }
 
         @keyframes titleLine {
-            0%,
-            100% {
-                background-position: 0% 0%;
-            }
-            50% {
-                background-position: 100% 0%;
-            }
+            0%, 100% { background-position: 0% 0%; }
+            50% { background-position: 100% 0%; }
         }
 
         .section-title .accent {
@@ -467,18 +440,18 @@
         }
 
         .card-3d {
-            background: rgba(20, 27, 45, 0.7);
+            background: rgba(20, 27, 45, 0.72);
             backdrop-filter: blur(8px);
             border-radius: 24px;
             padding: 26px 24px;
-            border: 1px solid rgba(108, 99, 255, 0.1);
+            border: 1px solid rgba(108, 99, 255, 0.12);
             transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease, border-color 0.4s ease;
             transform-style: preserve-3d;
             perspective: 800px;
             cursor: default;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
         }
 
         .card-3d::before {
@@ -511,7 +484,7 @@
         }
 
         .card-3d h3 {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             font-weight: 700;
             margin-bottom: 6px;
             color: #f1f5f9;
@@ -528,7 +501,21 @@
 
         .card-3d p {
             color: #94a3b8;
-            font-size: 0.93rem;
+            font-size: 0.92rem;
+        }
+
+        .card-3d .card-link {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #a78bfa;
+            border-bottom: 1px dashed rgba(167, 139, 250, 0.4);
+            transition: 0.3s;
+        }
+        .card-3d .card-link:hover {
+            color: #f472b6;
+            border-color: rgba(244, 114, 182, 0.5);
         }
 
         .card-3d .tags {
@@ -559,11 +546,12 @@
             display: flex;
             flex-wrap: wrap;
             gap: 12px 18px;
-            background: rgba(20, 27, 45, 0.4);
+            background: rgba(20, 27, 45, 0.45);
             border-radius: 24px;
             padding: 28px 32px;
-            border: 1px solid rgba(108, 99, 255, 0.06);
+            border: 1px solid rgba(108, 99, 255, 0.08);
             backdrop-filter: blur(4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
         }
 
         .skill-tag {
@@ -573,7 +561,7 @@
             font-size: 0.85rem;
             font-weight: 500;
             color: #cbd5e1;
-            border: 1px solid rgba(108, 99, 255, 0.06);
+            border: 1px solid rgba(108, 99, 255, 0.08);
             transition: 0.3s;
             cursor: default;
         }
@@ -588,8 +576,9 @@
 
         .skill-tag.highlight {
             background: linear-gradient(135deg, rgba(108, 99, 255, 0.2), rgba(244, 114, 182, 0.15));
-            border-color: rgba(108, 99, 255, 0.2);
+            border-color: rgba(108, 99, 255, 0.22);
             color: #a78bfa;
+            font-weight: 600;
         }
 
         /* ===== CERTIFICATIONS ===== */
@@ -600,7 +589,7 @@
         }
 
         .cert-item {
-            background: rgba(20, 27, 45, 0.5);
+            background: rgba(20, 27, 45, 0.55);
             padding: 16px 20px;
             border-radius: 16px;
             border-left: 3px solid transparent;
@@ -611,16 +600,14 @@
             transition: 0.3s;
             position: relative;
             overflow: hidden;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
         }
 
         .cert-item::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(108, 99, 255, 0.05), rgba(244, 114, 182, 0.02));
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.06), rgba(244, 114, 182, 0.02));
             opacity: 0;
             transition: 0.3s;
         }
@@ -631,7 +618,7 @@
 
         .cert-item:hover {
             transform: translateX(8px) scale(1.02);
-            box-shadow: 0 8px 30px rgba(108, 99, 255, 0.1);
+            box-shadow: 0 8px 30px rgba(108, 99, 255, 0.12);
         }
 
         .cert-item strong {
@@ -650,7 +637,7 @@
         footer {
             text-align: center;
             padding: 30px 0 10px;
-            border-top: 1px solid rgba(108, 99, 255, 0.06);
+            border-top: 1px solid rgba(108, 99, 255, 0.08);
             color: #64748b;
             font-size: 0.85rem;
         }
@@ -661,20 +648,13 @@
         }
 
         @keyframes heartBeat {
-            0%,
-            100% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.3);
-            }
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
         }
 
         /* ===== RESPONSIVE ===== */
         @media (max-width: 768px) {
-            .main-wrapper {
-                padding: 12px 16px 40px;
-            }
+            .main-wrapper { padding: 12px 16px 40px; }
             nav {
                 flex-direction: column;
                 gap: 12px;
@@ -693,60 +673,25 @@
                 text-align: center;
                 padding: 10px 0 30px;
             }
-            .hero-text h1 {
-                font-size: 2.4rem;
-            }
-            .hero-text p {
-                margin-left: auto;
-                margin-right: auto;
-            }
-            .hero-btns {
-                justify-content: center;
-            }
-            .hero-image {
-                flex: 0 0 200px;
-                height: 200px;
-            }
-            .section-title {
-                font-size: 1.7rem;
-            }
-            .card-grid {
-                grid-template-columns: 1fr;
-            }
-            .cert-list {
-                grid-template-columns: 1fr;
-            }
-            .skills-grid {
-                padding: 18px 16px;
-                gap: 8px 12px;
-            }
-            .skill-tag {
-                font-size: 0.75rem;
-                padding: 4px 14px;
-            }
-            .image-3d-wrapper .img-container .avatar-fallback {
-                font-size: 4rem;
-            }
-            .float-particles {
-                display: none;
-            }
+            .hero-text h1 { font-size: 2.4rem; }
+            .hero-text p { margin-left: auto; margin-right: auto; }
+            .hero-btns { justify-content: center; }
+            .contact-links { justify-content: center; }
+            .hero-image { flex: 0 0 200px; height: 200px; }
+            .section-title { font-size: 1.7rem; }
+            .card-grid { grid-template-columns: 1fr; }
+            .cert-list { grid-template-columns: 1fr; }
+            .skills-grid { padding: 18px 16px; gap: 8px 12px; }
+            .skill-tag { font-size: 0.75rem; padding: 4px 14px; }
+            .image-3d-wrapper .img-container .avatar-fallback { font-size: 4rem; }
+            .float-particles { display: none; }
         }
 
         @media (max-width: 480px) {
-            .hero-text h1 {
-                font-size: 1.9rem;
-            }
-            .hero-image {
-                flex: 0 0 160px;
-                height: 160px;
-            }
-            .btn {
-                padding: 10px 24px;
-                font-size: 0.85rem;
-            }
-            nav .logo {
-                font-size: 1.3rem;
-            }
+            .hero-text h1 { font-size: 1.9rem; }
+            .hero-image { flex: 0 0 160px; height: 160px; }
+            .btn { padding: 10px 24px; font-size: 0.85rem; }
+            nav .logo { font-size: 1.3rem; }
         }
     </style>
 </head>
@@ -773,20 +718,27 @@
         <!-- ===== HERO ===== -->
         <section class="hero" id="summary">
             <div class="hero-text">
-                <div class="badge">🚀 B.Tech Computer Engineering</div>
+                <div class="badge">🚀 B.Tech Computer Engineering · Data Science</div>
                 <h1>
                     Kapil<br />
                     <span class="highlight">Data Scientist &amp; ML Engineer</span>
                 </h1>
-                <div class="subhead">Python · PyTorch · Scikit-learn · Cloud</div>
+                <div class="subhead">Python · PyTorch · Scikit-learn · Azure Databricks</div>
                 <p>
-                    B.Tech Computer Engineering student focused on Data Science, Machine Learning,
-                    and Deep Learning, with internship experience in model development and data
-                    analytics using Python, PyTorch, and Scikit-learn.
+                    B.Tech Computer Engineering candidate specializing in Data Science with
+                    hands-on experience across structured, image, and text data — EDA,
+                    statistical modeling, time-series forecasting, deep learning, and NLP.
+                    Azure Databricks certified, with experience deploying models as production APIs.
                 </p>
                 <div class="hero-btns">
                     <a href="#projects" class="btn btn-primary">View Projects</a>
                     <a href="#experience" class="btn btn-outline">Experience</a>
+                </div>
+                <div class="contact-links">
+                    <a href="mailto:kplchhmp@gmail.com">✉️ kplchhmp@gmail.com</a>
+                    <a href="tel:+919996801440">📞 +91 99968 01440</a>
+                    <a href="https://linkedin.com/in/kapil-3bb827284" target="_blank" rel="noopener">💼 LinkedIn</a>
+                    <a href="https://kapilrathor83530.github.io" target="_blank" rel="noopener">🌐 Portfolio</a>
                 </div>
             </div>
 
@@ -798,8 +750,7 @@
                         <span></span><span></span><span></span><span></span><span></span>
                     </div>
                     <div class="img-container" id="imgContainer">
-                        <img src="pw-logo-w-bg.jpg" alt="Kapil" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" />
-</div>
+                        <div class="avatar-fallback">K</div>
                     </div>
                 </div>
             </div>
@@ -808,13 +759,12 @@
         <!-- ===== EDUCATION ===== -->
         <section id="education">
             <h2 class="section-title">🎓 <span class="accent">Education</span></h2>
-            <div class="card-3d" style="max-width:600px;">
+            <div class="card-3d" style="max-width:640px;">
                 <div class="card-icon">📘</div>
-                <h3>Shri Vishwakarma Skill University, Palwal</h3>
-                <div class="card-sub">B.Tech Computer Engineering · Sept 2023 – Sept 2027</div>
+                <h3>Shri Vishwakarma Skill University</h3>
+                <div class="card-sub">B.Tech Computer Engineering (Data Science) · Sept 2023 – Sept 2027</div>
                 <p>
-                    <strong>Relevant Coursework:</strong> Machine Learning, Statistical Analysis,
-                    Python Programming, Database Management Systems, Cloud Computing
+                    <strong>CGPA:</strong> 8.3 &nbsp;·&nbsp; <strong>Location:</strong> Haryana, India
                 </p>
             </div>
         </section>
@@ -827,17 +777,20 @@
                 <div class="card-3d" data-tilt>
                     <div class="card-icon">☁️</div>
                     <h3>Cloud Engineer Intern</h3>
-                    <div class="card-sub">Wipro · Gurugram · June 2026 – Present</div>
-                    <p>Supporting cloud infrastructure, deployment, monitoring, and management of cloud environments in a cloud-based solutions context.</p>
+                    <div class="card-sub">Wipro · Gurugram, India · June 2026 – Aug 2026</div>
+                    <p>Supporting deployment, monitoring, and management of cloud-based infrastructure and services. Built a Power BI dashboard for the ServiceNow portal to arrange and visualize support tickets by priority, improving triage efficiency. Contributed to an AI content growth engine as part of internal tooling initiatives.</p>
+                    <div class="tags">
+                        <span>Cloud</span><span>Power BI</span><span>ServiceNow</span><span>AI Tooling</span>
+                    </div>
                 </div>
 
                 <div class="card-3d" data-tilt>
                     <div class="card-icon">🧠</div>
                     <h3>Data Scientist Intern</h3>
                     <div class="card-sub">YBI Foundation · Remote · Aug 2025 – Sept 2025</div>
-                    <p>Designed and evaluated supervised ML models with Scikit-learn and SciPy, built data analytics pipelines with NumPy/Pandas, and created visualizations for stakeholders.</p>
+                    <p>Trained and optimized ML models using SciPy and scikit-learn; performed EDA with NumPy and Pandas. Built visualizations using Matplotlib, Seaborn, Plotly, Bokeh, and Altair to communicate insights clearly.</p>
                     <div class="tags">
-                        <span>Scikit-learn</span><span>Pandas</span><span>Matplotlib</span><span>Plotly</span>
+                        <span>Scikit-learn</span><span>SciPy</span><span>Pandas</span><span>Plotly</span><span>Seaborn</span>
                     </div>
                 </div>
 
@@ -845,7 +798,10 @@
                     <div class="card-icon">⚙️</div>
                     <h3>Data Scientist Intern</h3>
                     <div class="card-sub">VilearnX Advanced Technologies · Remote · Aug 2024 – Sept 2024</div>
-                    <p>Applied Python to build data science solutions, collaborated on prototypes translating academic knowledge into practical applications.</p>
+                    <p>Applied Python-based data science techniques to real-world problems, including data handling and web-based delivery of results.</p>
+                    <div class="tags">
+                        <span>Python</span><span>Data Handling</span><span>Web Delivery</span>
+                    </div>
                 </div>
 
             </div>
@@ -856,56 +812,98 @@
             <h2 class="section-title">🚀 <span class="accent">Projects</span></h2>
             <div class="card-grid">
 
+                <!-- Analyticx AI -->
                 <div class="card-3d" data-tilt>
                     <div class="card-icon">📊</div>
-                    <h3>GDP Prediction System</h3>
-                    <div class="card-sub">Python · Scikit-learn · Pandas · Matplotlib · 2025</div>
-                    <p>ML-based GDP prediction using historical economic indicators. Performed preprocessing, feature engineering, and regression modeling with RMSE, MAE, and R² evaluation.</p>
+                    <h3>Analyticx AI — Agentic AI BI Platform</h3>
+                    <div class="card-sub">Python · FastAPI · React · TypeScript · LLMs · In Development</div>
+                    <p>AI-powered analytics platform that turns raw business data into insights — automated EDA, intelligent data cleaning, and interactive dashboards. Building agentic AI workflows with open-weight LLMs (Ollama) that select tools, run analyses, validate results, and answer questions in English, Hindi, and Hinglish. Adding forecasting, decision/scenario simulation, and document intelligence.</p>
                     <div class="tags">
-                        <span>Regression</span><span>EDA</span><span>Scikit-learn</span>
+                        <span>Agentic AI</span><span>FastAPI</span><span>React</span><span>LLMs</span><span>Ollama</span>
                     </div>
                 </div>
 
+                <!-- EcoPredict -->
+                <div class="card-3d" data-tilt>
+                    <div class="card-icon">🌍</div>
+                    <h3>EcoPredict — State GDP & Sector Growth Forecasting</h3>
+                    <div class="card-sub">Python · SQL · ARIMA · XGBoost · Airflow · React</div>
+                    <p>Analyzed state-level GDP, population, and sector-output data to forecast economic trends using ARIMA and XGBoost time-series models. Built automated Airflow ETL pipelines for data ingestion and a React dashboard visualizing GDP trends and sector-wise insights.</p>
+                    <a class="card-link" href="https://github.com/kapilrathor83530/EcoPredict" target="_blank" rel="noopener">View on GitHub →</a>
+                    <div class="tags">
+                        <span>Time-Series</span><span>ARIMA</span><span>XGBoost</span><span>Airflow</span>
+                    </div>
+                </div>
+
+                <!-- Myntra Review Scraper -->
+                <div class="card-3d" data-tilt>
+                    <div class="card-icon">🛍️</div>
+                    <h3>Myntra Review Scraper — NLP Sentiment Analysis</h3>
+                    <div class="card-sub">Python · Selenium · BeautifulSoup · TensorFlow/Keras</div>
+                    <p>Collected and preprocessed customer review data via web scraping (Selenium/BeautifulSoup) and Pandas. Applied NLP and a deep learning model (TensorFlow/Keras) to classify sentiment, turning unstructured text into data-driven insight.</p>
+                    <a class="card-link" href="https://github.com/kapilrathor83530/myntra-review-scrapper-main" target="_blank" rel="noopener">View on GitHub →</a>
+                    <div class="tags">
+                        <span>NLP</span><span>Web Scraping</span><span>TensorFlow</span><span>Sentiment</span>
+                    </div>
+                </div>
+
+                <!-- Lungs Disease Diagnosis -->
+                <div class="card-3d" data-tilt>
+                    <div class="card-icon">🫁</div>
+                    <h3>Lungs Disease Diagnosis — Chest X-Ray Classification</h3>
+                    <div class="card-sub">PyTorch · ResNet-18 · FastAPI · Docker · BentoML</div>
+                    <p>Trained a ResNet-18 transfer-learning model to classify chest X-rays into COVID-19, Pneumonia, and Normal. Achieved 96.35% accuracy and 96.73% Macro F1 on 1,288 test images; deployed via FastAPI, Docker, and BentoML.</p>
+                    <a class="card-link" href="https://github.com/kapilrathor83530/Lung-Disease-Diagnosis" target="_blank" rel="noopener">View on GitHub →</a>
+                    <div class="tags">
+                        <span>ResNet-18</span><span>Transfer Learning</span><span>FastAPI</span><span>Docker</span>
+                    </div>
+                </div>
+
+                <!-- Plant Disease Detection -->
                 <div class="card-3d" data-tilt>
                     <div class="card-icon">🌿</div>
-                    <h3>Plant Disease Detection</h3>
-                    <div class="card-sub">PyTorch · Flask · OpenCV · 2025</div>
-                    <p>Deep learning system identifying plant diseases from leaf images. Fine-tuned ResNet-based CNN with PyTorch, built Flask web app for real-time detection and treatment recommendations.</p>
+                    <h3>Plant Disease Detection — Deep Learning for Agriculture</h3>
+                    <div class="card-sub">PyTorch · CNN · OpenCV · Grad-CAM · Flask</div>
+                    <p>Trained a CNN image classifier in PyTorch (96% accuracy) with an OpenCV preprocessing pipeline and Flask REST API for inference. Added Grad-CAM explainability heatmaps to interpret predictions and reduced model size 40% via quantization.</p>
+                    <a class="card-link" href="https://github.com/kapilrathor83530/Plant-Disease-Detection" target="_blank" rel="noopener">View on GitHub →</a>
                     <div class="tags">
-                        <span>CNN</span><span>PyTorch</span><span>Flask</span><span>OpenCV</span>
+                        <span>CNN</span><span>Grad-CAM</span><span>OpenCV</span><span>Flask</span>
                     </div>
                 </div>
 
+                <!-- Helmet Detection -->
+                <div class="card-3d" data-tilt>
+                    <div class="card-icon">🪖</div>
+                    <h3>Helmet Detection System — Computer Vision Safety</h3>
+                    <div class="card-sub">Python · YOLOv8 · OpenCV · FastAPI · Docker</div>
+                    <p>Trained and evaluated a YOLOv8 object-detection model on a labeled dataset of 7,035 images. Built inference pipelines for batch and live webcam detection; deployed via FastAPI REST API and containerized with Docker.</p>
+                    <a class="card-link" href="https://github.com/kapilrathor83530/Helmet-Detection-System" target="_blank" rel="noopener">View on GitHub →</a>
+                    <div class="tags">
+                        <span>YOLOv8</span><span>Object Detection</span><span>FastAPI</span><span>Docker</span>
+                    </div>
+                </div>
+
+                <!-- Kapil_Custom_GPT -->
+                <div class="card-3d" data-tilt>
+                    <div class="card-icon">🤖</div>
+                    <h3>Kapil_Custom_GPT — LLM Chatbot Web Application</h3>
+                    <div class="card-sub">Groq API · REST API · LLM Integration</div>
+                    <p>Built an LLM-powered chatbot integrating the Groq API with real-time inference and structured response formatting. Implemented a REST API endpoint (/api/chat), secure .env-based key management, logging, and error handling.</p>
+                    <a class="card-link" href="https://github.com/kapilrathor83530/Kapil_Custom_GPT" target="_blank" rel="noopener">View on GitHub →</a>
+                    <div class="tags">
+                        <span>Groq API</span><span>LLM</span><span>REST API</span><span>Chatbot</span>
+                    </div>
+                </div>
+
+                <!-- Smart PG Finder -->
                 <div class="card-3d" data-tilt>
                     <div class="card-icon">🏠</div>
-                    <h3>Smart PG Finder</h3>
-                    <div class="card-sub">Flask · SQL · Socket.IO · 2025</div>
-                    <p>Full-stack accommodation platform with role-based auth (Students, PG Owners, Admin). Advanced search, real-time chat via Socket.IO, booking, reviews, and analytics dashboard.</p>
+                    <h3>Smart PG Finder — Full-Stack Accommodation Platform</h3>
+                    <div class="card-sub">SQL · Socket.IO · Role-Based Auth · Analytics Dashboard</div>
+                    <p>Built a full-stack platform with a centralized, SQL-backed booking system, role-based auth, and location/budget-based search and filtering. Integrated real-time chat via Socket.IO and an owner analytics dashboard for booking and review data.</p>
+                    <a class="card-link" href="https://github.com/kapilrathor83530/Smart-PG-Finder" target="_blank" rel="noopener">View on GitHub →</a>
                     <div class="tags">
-                        <span>Flask</span><span>SQL</span><span>Socket.IO</span><span>REST</span>
-                    </div>
-                </div>
-
-                <!-- ===== NEW PROJECT 1: Sensor Fault Prediction ===== -->
-                <div class="card-3d" data-tilt style="border-color: rgba(108, 99, 255, 0.25);">
-                    <div class="card-icon">🔬</div>
-                    <h3>AI-Based Sensor Fault Prediction</h3>
-                    <div class="card-sub">Python · Flask · Scikit-learn · Pandas · Joblib</div>
-                    <p>ML web app that predicts sensor quality (Good/Bad) from uploaded CSV data. Implements preprocessing, model training, and Flask interface for real-time predictions with automated report generation.</p>
-                    <div class="tags">
-                        <span>Flask</span><span>Scikit-learn</span><span>Pandas</span><span>Joblib</span>
-                    </div>
-                </div>
-
-                <!-- ===== NEW PROJECT 2: Jarvis AI Desktop Assistant ===== -->
-                <div class="card-3d" data-tilt style="border-color: rgba(244, 114, 182, 0.25);">
-                    <div class="card-icon">🤖</div>
-                    <h3>Jarvis AI Desktop Assistant</h3>
-                    <div class="card-sub">PySide6 · OpenAI GPT · Whisper · YOLOv11 · SQLite</div>
-                    <p>Voice-controlled AI desktop assistant with 50+ voice commands for Windows automation. Integrates OpenAI GPT, Groq AI, SQLite, and ChromaDB for intelligent conversations with persistent memory. Features system automation, OCR, face recognition, gesture control, and object detection.</p>
-                    <div class="tags">
-                        <span>PySide6</span><span>OpenAI GPT</span><span>Whisper</span><span>YOLOv11</span>
-                        <span>SQLite</span><span>ChromaDB</span><span>MediaPipe</span><span>OpenCV</span>
+                        <span>SQL</span><span>Socket.IO</span><span>RBAC</span><span>Analytics</span>
                     </div>
                 </div>
 
@@ -920,35 +918,53 @@
                 <span class="skill-tag highlight">SQL</span>
                 <span class="skill-tag highlight">PyTorch</span>
                 <span class="skill-tag highlight">Scikit-learn</span>
-                <span class="skill-tag">SciPy</span>
+                <span class="skill-tag highlight">Deep Learning</span>
+                <span class="skill-tag highlight">NLP &amp; LLMs</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">TypeScript</span>
                 <span class="skill-tag">NumPy</span>
                 <span class="skill-tag">Pandas</span>
-                <span class="skill-tag">CNN</span>
+                <span class="skill-tag">SciPy</span>
+                <span class="skill-tag">EDA</span>
+                <span class="skill-tag">Data Cleaning</span>
+                <span class="skill-tag">Time-Series Forecasting</span>
+                <span class="skill-tag">ARIMA</span>
+                <span class="skill-tag">XGBoost</span>
+                <span class="skill-tag">Model Training &amp; Evaluation</span>
+                <span class="skill-tag">TensorFlow</span>
+                <span class="skill-tag">Keras</span>
+                <span class="skill-tag">YOLOv8</span>
+                <span class="skill-tag">ResNet-18</span>
+                <span class="skill-tag">Transfer Learning</span>
+                <span class="skill-tag">CNNs</span>
+                <span class="skill-tag">Generative AI</span>
+                <span class="skill-tag">Agentic AI</span>
+                <span class="skill-tag">Ollama</span>
+                <span class="skill-tag">Groq API</span>
+                <span class="skill-tag">Sentiment Analysis</span>
+                <span class="skill-tag">Prompt Handling</span>
+                <span class="skill-tag">Chatbot Architecture</span>
                 <span class="skill-tag">OpenCV</span>
+                <span class="skill-tag">Image Annotation</span>
+                <span class="skill-tag">Real-Time Detection</span>
                 <span class="skill-tag">Matplotlib</span>
                 <span class="skill-tag">Seaborn</span>
                 <span class="skill-tag">Plotly</span>
+                <span class="skill-tag">Bokeh</span>
+                <span class="skill-tag">Altair</span>
                 <span class="skill-tag">Power BI</span>
+                <span class="skill-tag">Selenium</span>
+                <span class="skill-tag">BeautifulSoup</span>
+                <span class="skill-tag">Web Scraping</span>
                 <span class="skill-tag">Flask</span>
-                <span class="skill-tag">SQLAlchemy</span>
-                <span class="skill-tag">Socket.IO</span>
+                <span class="skill-tag">FastAPI</span>
+                <span class="skill-tag">React</span>
                 <span class="skill-tag">REST APIs</span>
-                <span class="skill-tag">VS Code</span>
+                <span class="skill-tag">Docker</span>
+                <span class="skill-tag">BentoML</span>
                 <span class="skill-tag">Git</span>
-                <span class="skill-tag">Jupyter</span>
-                <span class="skill-tag">Google Colab</span>
-                <span class="skill-tag highlight">Statistical Analysis</span>
-                <span class="skill-tag highlight">Deep Learning</span>
-                <span class="skill-tag highlight">Cloud Computing</span>
-                <span class="skill-tag">Feature Engineering</span>
-                <span class="skill-tag">Model Evaluation</span>
-                <span class="skill-tag">OpenAI GPT</span>
-                <span class="skill-tag">Whisper</span>
-                <span class="skill-tag">YOLOv11</span>
-                <span class="skill-tag">MediaPipe</span>
-                <span class="skill-tag">ChromaDB</span>
-                <span class="skill-tag">PySide6</span>
-                <span class="skill-tag">Joblib</span>
+                <span class="skill-tag">GitHub</span>
+                <span class="skill-tag">Azure Databricks</span>
             </div>
         </section>
 
@@ -956,17 +972,16 @@
         <section id="certifications">
             <h2 class="section-title">📜 <span class="accent">Certifications</span></h2>
             <div class="cert-list">
-                <div class="cert-item"><strong>Oracle</strong> Data Scientist Certification</div>
-                <div class="cert-item"><strong>Microsoft / Databricks</strong> Perform Data Science with Azure Databricks</div>
+                <div class="cert-item"><strong>Microsoft</strong> Perform Data Science with Azure Databricks</div>
+                <div class="cert-item"><strong>Tata Group</strong> Data Visualisation Job Simulation</div>
                 <div class="cert-item"><strong>Deloitte Australia</strong> Data Analytics Job Simulation</div>
-                <div class="cert-item"><strong>Tata Group</strong> Data Visualisation: Empowering Business with Effective Insights</div>
                 <div class="cert-item"><strong>Skill India</strong> National Skill Development Certification</div>
             </div>
         </section>
 
         <!-- ===== FOOTER ===== -->
         <footer>
-            <p>© 2026 Kapil &mdash; crafted with <span class="heart">❤</span> · 3D &amp; dynamic</p>
+            <p>© 2026 Kapil &mdash; Data Scientist &amp; ML Engineer · crafted with <span class="heart">❤</span></p>
         </footer>
 
     </div>
@@ -977,29 +992,24 @@
         (function() {
 
             // =========================================================
-            // 1. THREE.JS 3D PARTICLE BACKGROUND (Colorful)
+            // 1. THREE.JS 3D PARTICLE BACKGROUND (Dark theme)
             // =========================================================
             const canvas = document.getElementById('three-canvas');
             const scene = new THREE.Scene();
-            scene.background = new THREE.Color(0x0b0e1a);
 
             const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
             camera.position.z = 40;
 
             const renderer = new THREE.WebGLRenderer({
                 canvas: canvas,
-                alpha: false,
+                alpha: true,
                 antialias: true
             });
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setClearColor(0x000000, 0);
 
-            // ---- Colorful Particles ----
-            const particlesGeometry = new THREE.BufferGeometry();
-            const count = 2000;
-            const positions = new Float32Array(count * 3);
-            const colors = new Float32Array(count * 3);
-
+            // ---- Palette for dark theme ----
             const palette = [
                 new THREE.Color(0x6c63ff),
                 new THREE.Color(0xf472b6),
@@ -1008,6 +1018,12 @@
                 new THREE.Color(0x34d399),
                 new THREE.Color(0xfbbf24),
             ];
+
+            // ---- Main particle field ----
+            const particlesGeometry = new THREE.BufferGeometry();
+            const count = 2000;
+            const positions = new Float32Array(count * 3);
+            const colors = new Float32Array(count * 3);
 
             for (let i = 0; i < count; i++) {
                 positions[i * 3] = (Math.random() - 0.5) * 100;
@@ -1050,7 +1066,7 @@
             const particles = new THREE.Points(particlesGeometry, particlesMaterial);
             scene.add(particles);
 
-            // ---- Floating larger colorful particles ----
+            // ---- Larger floating particles ----
             const bigCount = 120;
             const bigGeo = new THREE.BufferGeometry();
             const bigPos = new Float32Array(bigCount * 3);
@@ -1079,8 +1095,7 @@
             scene.add(bigParticles);
 
             // ---- Mouse tracking ----
-            let mouseX = 0,
-                mouseY = 0;
+            let mouseX = 0, mouseY = 0;
             document.addEventListener('mousemove', (e) => {
                 mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
                 mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
@@ -1211,7 +1226,7 @@
                 footerYear.innerHTML = footerYear.innerHTML.replace('2026', year);
             }
 
-            console.log('🚀 3D Colorful Portfolio — Kapil');
+            console.log('🚀 Dark-theme portfolio — Kapil (Data Scientist)');
         })();
     </script>
 
